@@ -33,7 +33,9 @@ There are two major missing features right now that would make the processing of
 
 You can save the current state of the dictionary, including any words you have defined, using the command `savesystem filename,p,w`.  This will create a new PRG file on the disk that can be loaded from the BASIC prompt.  (Eventually the `,p,w` suffix should not be necessary, but it's required at the moment).
 
- 
+## Random Tips
+
+If you switch to `FONT A` and go to lower case, `TYPE "filename"` will show forth source on the disk correctly.
 
 
 
