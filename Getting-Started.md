@@ -41,8 +41,23 @@ You can save the current state of the dictionary, including any words you have d
 You can change it to whatever you want (`:noname include autoboot.f ; is autoboot` maybe?), do a `SAVESYSTEM` and then
 whenever you load that image, your command will be run.
 
+## Files on the Disk (currently applies to the dev branch only)
 
+On the disk image, you'll find a number of files:
 
+`forth-complete` is intended as the default forth environment.  Load it, run it, have fun.
+
+`forth-minimal` is a stripped down forth environment with a number of optional features disabled to save memory.  If you're writing a large program, at some point it might be worth your while looking at basing it on this as a starting point instead of the complete image.
+
+`forth-skeletal` is only intended for use in creating the complete and minimal images.  It includes builtin words plus an embedded copy of `bootstrap1`.  On startup it will compile `bootstrap1` from memory, read and compile `bootstrap2` from disk and write the `forth-complete` and `forth-minimal` images.
+
+`bootstrap1` and `bootstrap2` are the Forth source used to bootstrap the Forth dictionary.  `bootstrap1` is never actually read from disk (it's embedded into `forth-skeletal` and parsed from memory) but is included on the disk so you can see the whole process.  It contains the source for words necessary for reading disk files and little else.
+
+The `d-*` files (`d-core`, etc) contain the implementation of various wordsets of the standard dictionary.
+
+The `t-*` files (`t-core`, etc) contain tests for the dictionary taken from [the test suite](https://github.com/gerryjackson/forth2012-test-suite).  To run all of the tests, `INCLUDE test`.
+
+`benchmark` contains a bit of benchmarking code.  Currently this include `BENCHMARK ( xt -- )` word which executes the provided xt and outputs the time in microseconds (doing something very similar to reporting the difference in `TI` values before and after running some BASIC code).  The `BM1` word runs some (intentionally) very naive code to calculate the 25th fibonacci number and is useful for checking the inner interpreter performance.  More benchmarks should be added eventually.  Note that this case overflows so the result isn't correct, but we really only care about the timing.  We'll likely clean up the benchmark naming once we get some more implemented.
 
 
 
