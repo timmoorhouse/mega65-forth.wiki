@@ -35,7 +35,11 @@ You can save the current state of the dictionary, including any words you have d
 
 ## Random Tips
 
-If you switch to `FONT A` and go to lower case, `TYPE "filename"` will show forth source on the disk correctly.
+- If you switch to `FONT A` and go to lower case, `TYPE "filename"` will show forth source on the disk correctly.
+
+- (JUST ON THE DEV BRANCH SO FAR) There is a `AUTOBOOT` deferred word that is executed at startup.  
+You can change it to whatever you want (`:noname include autoboot.f ; is autoboot` maybe?), do a `SAVESYSTEM` and then
+whenever you load that image, your command will be run.
 
 
 
