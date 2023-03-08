@@ -23,7 +23,7 @@ c1541 mega65-forth.d81 -write tmp/filename filename,s
 ```
 I'm sure there are lots of equivalent ways to do this.  The `petcat` does some ASCII to PETSCII conversions and `c1541` adds the file to the disk image.
 
-If you create a file on the disk called `autoboot.f`, that file will be automatically read in as forth starts.
+If you create a file on the disk called `autoboot.f`, that file will be automatically read in as forth starts. (TODO on the dev branch there is an `AUTOBOOT` deferred you can set to do `include autoboot.f` or whatever you prefer)
 
 There are two major missing features right now that would make the processing of writing Forth programs more convenient:
 - So far, there is no text editor built in to the Forth environment.  This is planned, but has not yet been written.  At the moment, files on disk containing forth source code can only be created using external means like those described above.
@@ -49,15 +49,15 @@ On the disk image, you'll find a number of files:
 
 `forth-minimal` is a stripped down forth environment with a number of optional features disabled to save memory.  If you're writing a large program, at some point it might be worth your while looking at basing it on this as a starting point instead of the complete image.
 
-`forth-skeletal` is only intended for use in creating the complete and minimal images.  It includes builtin words plus an embedded copy of `bootstrap1`.  On startup it will compile `bootstrap1` from memory, read and compile `bootstrap2` from disk and write the `forth-complete` and `forth-minimal` images.
+`forth-skeletal` is only intended for use in creating the complete and minimal images.  It includes builtin words plus an embedded copy of `bootstrap1.f`.  On startup it will compile `bootstrap1.f` from memory, read and compile `bootstrap2.f` from disk and write the `forth-complete` and `forth-minimal` images.
 
-`bootstrap1` and `bootstrap2` are the Forth source used to bootstrap the Forth dictionary.  `bootstrap1` is never actually read from disk (it's embedded into `forth-skeletal` and parsed from memory) but is included on the disk so you can see the whole process.  It contains the source for words necessary for reading disk files and little else.
+`bootstrap1.f` and `bootstrap2.f` are the Forth source used to bootstrap the Forth dictionary.  `bootstrap1.f` is never actually read from disk (it's embedded into `forth-skeletal` and parsed from memory) but is included on the disk so you can see the whole process.  It contains the source for words necessary for reading disk files and little else.
 
-The `d-*` files (`d-core`, etc) contain the implementation of various wordsets of the standard dictionary.
+The `d-*.f` files (`d-core.f`, etc) contain the implementation of various wordsets of the standard dictionary.
 
-The `t-*` files (`t-core`, etc) contain tests for the dictionary taken from [the test suite](https://github.com/gerryjackson/forth2012-test-suite).  To run all of the tests, `INCLUDE test`.
+The `t-*.f` files (`t-core.f`, etc) contain tests for the dictionary taken from [the test suite](https://github.com/gerryjackson/forth2012-test-suite).  To run all of the tests, `INCLUDE test`.
 
-`benchmark` contains a bit of benchmarking code.  Currently this include `BENCHMARK ( xt -- )` word which executes the provided xt and outputs the time in microseconds (doing something very similar to reporting the difference in `TI` values before and after running some BASIC code).  The `BM1` word runs some (intentionally) very naive code to calculate the 25th fibonacci number and is useful for checking the inner interpreter performance.  More benchmarks should be added eventually.  Note that this case overflows so the result isn't correct, but we really only care about the timing.  We'll likely clean up the benchmark naming once we get some more implemented.
+`benchmark.f` contains a bit of benchmarking code.  Currently this include `BENCHMARK ( xt -- )` word which executes the provided xt and outputs the time in microseconds (doing something very similar to reporting the difference in `TI` values before and after running some BASIC code).  The `BM1` word runs some (intentionally) very naive code to calculate the 25th fibonacci number and is useful for checking the inner interpreter performance.  More benchmarks should be added eventually.  Note that this case overflows so the result isn't correct, but we really only care about the timing.  We'll likely clean up the benchmark naming once we get some more implemented.
 
 
 
